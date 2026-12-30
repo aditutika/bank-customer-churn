@@ -33,17 +33,17 @@ Metrics come from the Phase 2 confusion matrices. Logistic regression used a 0.2
 
 These associations do not establish why customers left. The results only describe customers under 70. Before using the models for outreach, validate on a fresh cohort and check error rates across demographic groups.
 
+## Dataset
+
+[Download the cleaned CSV](churn_clean.csv) · 10,000 rows · 10 predictors and one outcome · No missing values
+
+The CSV preserves the original row order and all modeling values. We removed `RowNumber`, `CustomerId` and `Surname` before publication. The script applies the original age filter, leaving 9,849 customers. Of these, 2,022 left the bank (`Exited = 1`) and 7,827 stayed (`Exited = 0`).
+
 ## Run the analysis
 
-The reports can be read without R. The script is adapted from the code shown in Phase 2, with package imports and updated function calls. The original CSV and package versions are unavailable here, so exact reproduction is unverified.
+Download or clone this repository and open R in the repository root. The [R script](churn.R) reads the included CSV directly. The [Phase 2 report](02-predictive-modeling.html) preserves the original course analysis, including its import of the 14-column source file. Use the script to rerun the models.
 
-Place the original **Churn_Modelling.csv** beside **churn.R**. It should have the following columns.
-
-```text
-RowNumber,CustomerId,Surname,CreditScore,Geography,Gender,Age,Tenure,Balance,NumOfProducts,HasCrCard,IsActiveMember,EstimatedSalary,Exited
-```
-
-From the repository root, run the following in R.
+Install the packages once, then run the script. The original package versions were not recorded, so results may vary across environments.
 
 ```r
 install.packages(c("tidyverse", "tidymodels", "skimr", "ROCR", "rpart", "rpart.plot",

@@ -4,14 +4,14 @@ library(tidyverse)
 library(tidymodels)
 library(vip)
 
-if (!file.exists("Churn_Modelling.csv")) {
-  stop("Place Churn_Modelling.csv in the project directory before running this script.")
+if (!file.exists("churn_clean.csv")) {
+  stop("Run this script from the repository root, alongside churn_clean.csv.")
 }
 
 # Prepare customer features and the stratified split ----
-churn = read_csv("Churn_Modelling.csv")
+churn = read_csv("churn_clean.csv")
 
-churn = churn %>% dplyr::select(-RowNumber,-CustomerId,-Surname)
+stopifnot(nrow(churn) == 10000, ncol(churn) == 11, !anyNA(churn))
 
 churn = churn %>% mutate(Geography=as_factor(Geography))
 
